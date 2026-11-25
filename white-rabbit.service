@@ -1,0 +1,18 @@
+[Unit]
+Description=White Rabbit car (notip_car/white_rabbit.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rover
+Group=rover
+WorkingDirectory=/home/rover/notip_car
+# Optional: put ARK_MIDDLEWARE_TOKEN=... in this file (git-ignored)
+EnvironmentFile=-/home/rover/notip_car/.env
+ExecStart=/usr/bin/node /home/rover/notip_car/white_rabbit.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

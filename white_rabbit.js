@@ -253,7 +253,7 @@ function update_serialports(show_ports) {
 				console.log(port);
 			}
 
-			if (white_rabbit.imu_port.productId == port.productId) {
+			if (port.productId && String(white_rabbit.imu_port.productId).toLowerCase() == port.productId.toLowerCase()) {
 				if (!white_rabbit.imu_port.connected && !white_rabbit.imu_port.connecting) {
 					console.log('IMU Port Found: ' + port.path);
 					white_rabbit.imu_port.comName = port.path;
@@ -261,7 +261,7 @@ function update_serialports(show_ports) {
 				}
 			}
 
-			if (white_rabbit.radio_port.productId == port.productId) {
+			if (port.productId && String(white_rabbit.radio_port.productId).toLowerCase() == port.productId.toLowerCase()) {
 				if (!white_rabbit.radio_port.connected && !white_rabbit.radio_port.connecting) {
 					console.log('Radio Port Found: ' + port.path);
 					white_rabbit.radio_port.comName = port.path;
