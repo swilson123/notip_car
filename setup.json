@@ -36,6 +36,6 @@
     "bridge_component_id": 158,
     "heading_send_rate_hz": 5,
     "heading_message_name": "CAR_HDG",
-    "imu_heading_offset": 75,
+    "imu_heading_offset": 150,
     "imu_heading_reverse": true
 }

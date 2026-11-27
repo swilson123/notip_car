@@ -116,6 +116,16 @@ var white_rabbit = {
 		pitch: null,
 		yaw: null,			//raw IMU yaw, -180..180
 		last_update: 0,
+		//Accelerometer motion check (see imu_message_handler.js)
+		accel_fast: null,		//[x, y, z] g, short average (smooths vibration)
+		accel_slow: null,		//[x, y, z] g, long average (gravity + tilt)
+		accel_last_chunk: 0,
+		accel_update: 0,		//last time an acceleration packet arrived
+		accel_motion_metric_g: 0,
+		accel_motion_start: 0,	//when the metric first went over the threshold
+		accel_motion_time: 0,	//last time sustained acceleration (= the car driving) was seen
+		accel_motion_since: 0,	//when that sustained acceleration started
+		accel_peak_g: 0,		//biggest metric since the base manager last logged it
 	},
 
 	heading_send_rate_hz: config.heading_send_rate_hz || 5,
@@ -222,6 +232,21 @@ var white_rabbit = {
 		moving_speed_mps: config.rtk_moving_speed_mps || 1.0,
 		heading_restart_deg: config.rtk_heading_restart_deg !== undefined ? config.rtk_heading_restart_deg : 20,
 		ntrip_fix_timeout_seconds: config.rtk_ntrip_fix_timeout_seconds || 60,
+		fixed_time: 0,				//when the base position was locked
+		//Fix 1: car moved while the base is locked, seen by the IMU accelerometer
+		motion_accel_g: config.rtk_motion_accel_g || 0.05,
+		motion_seconds: config.rtk_motion_seconds || 1.0,
+		last_motion_log: 0,
+		accel_missing_logged: false,
+		//Fix 4: locked base position vs Noah's own uncorrected (3D) GPS position while Noah is still docked
+		noah_check_distance_m: config.rtk_noah_check_distance_m || 20,
+		noah_check_samples: config.rtk_noah_check_samples || 5,
+		noah_check_max_resurveys: config.rtk_noah_check_max_resurveys || 2,
+		noah_check_positions: [],
+		noah_check_last_gps_time: 0,
+		noah_check_done: false,
+		noah_armed_since_lock: false,
+		noah_check_resurveys: 0,
 	},
 
 };
