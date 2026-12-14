@@ -22,8 +22,8 @@
     "rtk_ntrip_fix_timeout_seconds": 60,
 
     "groundstation": "atlas",
-    "atlas_dispatch_url": "https://atlas-staging-backend-hpqlw.ondigitalocean.app/api/fleet/middleware/dispatches/latest",
-    "atlas_ingest_url": "https://atlas-staging-backend-hpqlw.ondigitalocean.app/api/fleet/middleware/ingest",
+    "atlas_dispatch_url": "https://atlas-backend-staging-ok47v.ondigitalocean.app/api/fleet/middleware/dispatches/latest",
+    "atlas_ingest_url": "https://atlas-backend-staging-ok47v.ondigitalocean.app/api/fleet/middleware/ingest",
     "atlas_middleware_id": "mw-ark-01",
     "atlas_noah_id": "noah-01",
     "atlas_ark_id": "ark-01",
@@ -36,6 +36,6 @@
     "bridge_component_id": 158,
     "heading_send_rate_hz": 5,
     "heading_message_name": "CAR_HDG",
-    "imu_heading_offset": 150,
+    "imu_heading_offset": 65,
     "imu_heading_reverse": true
 }
