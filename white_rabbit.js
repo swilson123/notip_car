@@ -72,6 +72,7 @@ var white_rabbit = {
 	mission_upload_finish: require('./lib/mavlink/mission_upload_finish.js'),
 	fetch_atlas_dispatch: require('./lib/atlas/fetch_atlas_dispatch.js'),
 	atlas_dispatch_to_noah: require('./lib/atlas/atlas_dispatch_to_noah.js'),
+	send_dispatch_json_to_noah: require('./lib/atlas/send_dispatch_json_to_noah.js'),
 	send_groundstation_to_noah: require('./lib/atlas/send_groundstation_to_noah.js'),
 	post_fleet_state: require('./lib/atlas/post_fleet_state.js'),
 	radio_comName: config.radio_comName,
@@ -143,6 +144,8 @@ var white_rabbit = {
 		ntrip_ok: null,			//Noah's own NTRIP status (NAMED_VALUE_INT "NTRIP_OK")
 		ntrip_ok_time: 0,
 		armed: null,			//from the Pixhawk heartbeat, null until the first one
+		pi_system_id: null,		//Noah's Raspberry Pi (heartbeat with no autopilot) - where the dispatch JSON goes
+		pi_component_id: null,
 	},
 
 	//Who gives Noah its waypoints: "mission_planner" (written to the Pixhawk by hand) or "atlas" (car pulls them on arm)
@@ -171,6 +174,17 @@ var white_rabbit = {
 		started: 0,
 		requested: false,
 		timer: null,
+		done: null,
+	},
+
+	//Whole dispatch JSON going to Noah's Raspberry Pi over MAVLink TUNNEL..................................
+	dispatch_json_state: {
+		active: false,
+		transfer_id: 0,
+		chunks: null,
+		round: 0,
+		timer: null,
+		chunk_timer: null,
 		done: null,
 	},
 
