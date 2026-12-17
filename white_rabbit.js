@@ -55,6 +55,7 @@ var white_rabbit = {
 	send_compass_heading: require('./lib/mavlink/send_compass_heading.js'),
 	imu_connect: require('./lib/imu/imu_connect.js'),
 	imu_message_handler: require('./lib/imu/imu_message_handler.js'),
+	imu_watchdog: require('./lib/imu/imu_watchdog.js'),
 	ubx: require('./lib/rtk/ubx.js'),
 	rtk_connect: require('./lib/rtk/rtk_connect.js'),
 	rtk_configure: require('./lib/rtk/rtk_configure.js'),
@@ -133,6 +134,7 @@ var white_rabbit = {
 	heading_message_name: config.heading_message_name || 'CAR_HDG',
 	imu_heading_offset: config.imu_heading_offset || 0,
 	imu_heading_reverse: config.imu_heading_reverse !== false,
+	imu_watchdog_seconds: config.imu_watchdog_seconds || 5,	//reopen the IMU port after this long with no angle packet
 
 	//What we hear from Noah..................................
 	noah: {
@@ -345,6 +347,12 @@ setInterval(function () {
 	white_rabbit.send_compass_heading(white_rabbit);
 
 }, Math.round(1000 / white_rabbit.heading_send_rate_hz));
+
+//Reopen the IMU port if it's open but the IMU has gone quiet
+setInterval(function () {
+	white_rabbit.imu_watchdog(white_rabbit);
+
+}, 1000);
 
 
 
