@@ -186,6 +186,7 @@ var white_rabbit = {
 		timer: null,
 		chunk_timer: null,
 		done: null,
+		rtcm_paused: false,		//RTK corrections held off while a transfer is active
 	},
 
 	//Which RTK correction options are on (rtk_car_ntrip / rtk_noah_ntrip / rtk_here4_base in setup.json, re-read live)
